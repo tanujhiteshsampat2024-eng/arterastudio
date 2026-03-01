@@ -24,7 +24,7 @@ SECRET_KEY = 'django-insecure-6y3!1-majqnt98jd2kac6!li*02umkjv721ijm-z(7$v&^%!ok
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['arterastudio-2.onrender.com']
 
 
 
