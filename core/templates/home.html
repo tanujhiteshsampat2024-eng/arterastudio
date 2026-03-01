@@ -1,0 +1,30 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Art Era Studio</title>
+</head>
+<body>
+
+    <h1>Art Era Studio</h1>
+    <h3>Creative Business Setup Solutions</h3>
+
+    <hr>
+
+    {% for business in businesses %}
+    <div style="border:1px solid black; padding:15px; margin:15px;">
+        <h2>
+            <a href="{% url 'business_detail' business.id %}">
+                {{ business.name }}
+            </a>
+        </h2>
+        <p>{{ business.description }}</p>
+    </div>
+{% empty %}
+    <p>No businesses added yet.</p>
+{% endfor %}
+
+</body>
+</html>
+

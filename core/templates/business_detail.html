@@ -1,0 +1,78 @@
+<form method="POST">
+    {% csrf_token %}
+
+    <h1>{{ business.name }}</h1>
+    <p>{{ business.description }}</p>
+    <script>
+function updateCart() {
+    let total = 0;
+    let cartHTML = "";
+
+    let radios = document.querySelectorAll("input[type='radio']:checked");
+
+    if (radios.length === 0) {
+        document.getElementById("cart-items").innerHTML = "No machines selected";
+        document.getElementById("total").innerText = 0;
+        return;
+    }
+
+    radios.forEach(function(radio) {
+        let price = parseFloat(radio.value);
+        let name = radio.dataset.name;
+
+        total += price;
+        cartHTML += name + " – ₹ " + price + "<br>";
+    });
+
+    document.getElementById("cart-items").innerHTML = cartHTML;
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+    <hr>
+
+    <h2>Select Machines</h2>
+
+    {% for item in category_data %}
+        <div style="border:1px solid gray; padding:15px; margin:15px;">
+            <h3>{{ item.category.name }}</h3>
+
+            {% for option in item.options %}
+                <div style="margin-left:20px;">
+                    <input type="radio"
+                      name="category_{{ item.category.id }}"
+                      value="{{ option.price }}"
+                      data-name="{{ option.name }}"
+                      onchange="updateCart()">
+                    {{ option.name }} – ₹ {{ option.price }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+   <hr>
+
+<div style="position:fixed; right:20px; top:100px; width:250px; border:2px solid black; padding:15px; background:white;">
+    <h3>Your Setup</h3>
+
+    <div id="cart-items">
+        No machines selected
+    </div>
+
+    <hr>
+    <strong>Total: ₹ <span id="total">0</span></strong>
+</div>
+
+    <h2>Your Details</h2>
+
+    Name:<br>
+    <input type="text" name="name" required><br><br>
+
+    Phone:<br>
+    <input type="text" name="phone" required><br><br>
+
+    Email:<br>
+    <input type="email" name="email" required><br><br>
+
+    <button type="submit">Submit Enquiry</button>
+</form>
